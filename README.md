@@ -1,7 +1,41 @@
 # Kaggle-Google-hackathon-repo [Demo Video](https://youtu.be/Q8MO3dUbNbM?si=gZ8-KReSlnL1q_QU)
 
-Here is a **clean, professional, production-ready README.md** for your GitHub repository.
-It explains your entire ADK multi-agent system, directory structure, architecture, and how to run it.
+Important: ✅ How to Run the System
+
+Start the Deployment Server (A2A Service)
+First, run the deployment server so the Uvicorn-based A2A agent is online:
+
+python deployment_server.py
+
+
+This keeps the remote deployment agent running at:
+
+http://127.0.0.1:8900
+
+
+Open a second terminal and run the workflow
+In a new terminal window, you can choose either:
+
+A) ADK CLI Execution
+
+adk run agent.py
+
+
+or
+
+B) ADK Web UI
+
+adk web agent.py
+
+
+Environment Variables (.env)
+Make sure your .env file includes your personal API keys:
+
+GITHUB_TOKEN=your_github_copilot_token
+GOOGLE_API_KEY=your_gemini_key
+
+LLM Choice Rationale
+I used Gemini 2.5 Pro for the CEO, PM, and Architect agents because these roles require deep reasoning, long-context planning, architectural analysis, and high-quality code review. For all execution-oriented roles—Workers, QA, Deployment—I used Gemini 2.5 Flash, which delivers fast, cost-efficient, high-volume code generation ideal for parallel workloads.
 
 ---
 
